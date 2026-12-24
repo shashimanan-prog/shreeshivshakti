@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #333333;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Luxury Button & Accent Utilities */
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 bg-gold text-white font-medium tracking-wide px-6 py-3 rounded-sm transition-all duration-300 hover:bg-gold-dark hover:shadow-gold active:scale-[0.99];
+}
+
+.btn-charcoal {
+  @apply inline-flex items-center justify-center gap-2 bg-charcoal text-white font-medium tracking-wide px-6 py-3 rounded-sm transition-all duration-300 hover:bg-charcoal-deep hover:shadow-luxury active:scale-[0.99];
+}
+
+.btn-outline-gold {
+  @apply inline-flex items-center justify-center gap-2 border border-gold text-gold-dark bg-transparent font-medium tracking-wide px-6 py-3 rounded-sm transition-all duration-300 hover:bg-gold hover:text-white active:scale-[0.99];
+}
+
+.btn-outline-light {
+  @apply inline-flex items-center justify-center gap-2 border border-white/75 text-white bg-white/10 backdrop-blur-sm font-medium tracking-wide px-6 py-3 rounded-sm transition-all duration-300 hover:bg-white hover:text-charcoal active:scale-[0.99];
+}
+
+.luxury-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.luxury-divider::before,
+.luxury-divider::after {
+  content: '';
+  height: 1px;
+  width: 2.5rem;
+  background-color: #C6A15B;
+}
+
+/* Subtle custom scrollbars for horizontal filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Masonry grid support for gallery */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+/* Smooth focus ring aligned with brand */
+:focus-visible {
+  outline: 2px solid #C6A15B;
+  outline-offset: 2px;
+}
