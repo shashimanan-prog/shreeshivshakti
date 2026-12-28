@@ -32,6 +32,16 @@ export async function apiRequest(path, { method = 'GET', body, auth = false } = 
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    const err = new Error(
+      'Backend API is not available on this host. Please contact us directly on WhatsApp or configure VITE_API_BASE_URL.'
+    );
+    err.status = res.status;
+    err.isStaticHost = true;
+    throw err;
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.error || `Request failed (${res.status})`);

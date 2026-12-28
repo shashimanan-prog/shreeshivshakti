@@ -55,6 +55,17 @@ npm run build
 npm run preview
 ```
 
+### 6. Web Hosting Deployment
+This project is pre-configured for all major hosting platforms (with SPA deep-link fallback so refreshing `/products`, `/gallery`, `/contact`, etc. never returns a 404):
+
+- **GitHub Pages (automatic):** Push to `main` — [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds with `VITE_BASE_PATH=/shreeshivshakti/` and deploys automatically. In GitHub repo **Settings → Pages → Source**, choose **GitHub Actions**. (`public/404.html` + `index.html` preserve deep links.)
+- **Netlify / Cloudflare Pages:** Connect the repo with build command `npm run build` and publish directory `dist`. (`public/_redirects` handles SPA routing.)
+- **Vercel:** Import the repo directly — `vercel.json` handles SPA rewrites automatically.
+- **Hostinger / cPanel / Apache Shared Hosting:** Run `npm run build` locally and upload the **contents of `dist/`** (including hidden `.htaccess`) into `public_html/`. **Do NOT upload the root `index.html`** directly (the root file is Vite source code).
+- **Single-Server Node.js (Render / Railway / VPS):** Run `npm run build && npm run server` — Express serves both `/api/*` and the compiled `dist/` frontend from one port.
+
+*(Note: For full backend features like `/admin` uploads and database enquiries on static hosts like GitHub Pages / Netlify / Vercel, deploy `server/` separately and set `VITE_API_BASE_URL` before building.)*
+
 ---
 
 ## Key Features Included

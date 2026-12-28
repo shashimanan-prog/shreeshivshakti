@@ -6,9 +6,12 @@ import App from './App';
 import './styles/global.css';
 import './styles/responsive.css';
 
+// Matches Vite's configured base ('/' on root hosts, '/shreeshivshakti/' on GitHub Pages)
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <StoreProvider>
         <App />
       </StoreProvider>

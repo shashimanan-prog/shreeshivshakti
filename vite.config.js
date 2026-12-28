@@ -1,7 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Use '/' for root domains (Vercel, Netlify, Hostinger, cPanel, local dev)
+// Set VITE_BASE_PATH='/shreeshivshakti/' when building for GitHub Pages subpath hosting.
+const base = process.env.VITE_BASE_PATH || '/';
+
 export default defineConfig({
+  base,
   plugins: [react()],
   server: {
     port: 5173,
@@ -20,6 +25,9 @@ export default defineConfig({
     },
   },
   build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+    emptyOutDir: true,
     rollupOptions: {
       output: {
         manualChunks: {

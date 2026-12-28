@@ -396,6 +396,16 @@ app.put('/api/admin/settings', openAdmin, (req, res) => {
   res.json(db.settings);
 });
 
+// Serve production Vite build when dist/ exists (single-server Node hosting)
+const DIST_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../dist');
+if (fs.existsSync(DIST_DIR)) {
+  app.use(express.static(DIST_DIR));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) return next();
+    res.sendFile(path.join(DIST_DIR, 'index.html'));
+  });
+}
+
 app.listen(PORT, () => {
   console.log(`[Shree Shiv Shakti API] Running on http://localhost:${PORT}`);
 });
