@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F1E7"/>
+      <stop offset="65%" stop-color="#E8DFCE"/>
+      <stop offset="100%" stop-color="#D7CEBC"/>
+    </linearGradient>
+    <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A6B3F"/>
+      <stop offset="45%" stop-color="#3A5931"/>
+      <stop offset="100%" stop-color="#274021"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDE5D7"/>
+      <stop offset="100%" stop-color="#D8CCB8"/>
+    </linearGradient>
+    <linearGradient id="greenWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E6134"/>
+      <stop offset="50%" stop-color="#2F4D27"/>
+      <stop offset="100%" stop-color="#4E7342"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B08A47"/>
+      <stop offset="50%" stop-color="#D8BC83"/>
+      <stop offset="100%" stop-color="#9A7638"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="78%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFF9EC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="turfTex" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M2 22 L4 10 M8 24 L9 14 M14 20 L16 8 M20 23 L21 12" stroke="#5F844E" stroke-width="1.6" stroke-opacity="0.45" stroke-linecap="round"/>
+      <path d="M5 24 L3 14 M12 22 L10 12 M18 24 L17 14" stroke="#22361B" stroke-width="1.4" stroke-opacity="0.4" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+
+  <!-- Sky & balcony exterior backdrop -->
+  <rect width="1200" height="580" fill="url(#sky)"/>
+  <rect width="1200" height="580" fill="url(#sunGlow)"/>
+
+  <!-- Subtle distant architectural skyline silhouettes -->
+  <rect x="650" y="210" width="120" height="300" fill="#DDD3C2" opacity="0.55"/>
+  <rect x="790" y="160" width="150" height="350" fill="#D4C9B6" opacity="0.5"/>
+  <rect x="970" y="240" width="130" height="270" fill="#DDD3C2" opacity="0.45"/>
+
+  <!-- Left Balcony Warm Beige Pillar & Wall -->
+  <rect x="0" y="0" width="460" height="560" fill="url(#wall)"/>
+  <rect x="442" y="0" width="18" height="560" fill="#C4B69F"/>
+
+  <!-- Vertical Decorative Green Wall Panel -->
+  <rect x="52" y="72" width="320" height="410" rx="4" fill="#252525"/>
+  <rect x="60" y="80" width="304" height="394" rx="2" fill="url(#greenWall)"/>
+  <!-- Organic layered foliage clusters -->
+  <g opacity="0.9">
+    <circle cx="115" cy="140" r="46" fill="#4B703E"/>
+    <circle cx="190" cy="128" r="54" fill="#35562B"/>
+    <circle cx="285" cy="142" r="50" fill="#557D45"/>
+    <circle cx="145" cy="220" r="58" fill="#2F4E26"/>
+    <circle cx="235" cy="212" r="62" fill="#4E7540"/>
+    <circle cx="315" cy="225" r="44" fill="#375A2E"/>
+    <circle cx="110" cy="315" r="52" fill="#598249"/>
+    <circle cx="205" cy="308" r="56" fill="#325229"/>
+    <circle cx="295" cy="318" r="48" fill="#486E3B"/>
+    <circle cx="135" cy="405" r="55" fill="#2B4823"/>
+    <circle cx="225" cy="400" r="60" fill="#4F7741"/>
+    <circle cx="310" cy="410" r="48" fill="#395B2F"/>
+  </g>
+  <rect x="52" y="72" width="320" height="410" rx="4" fill="none" stroke="url(#goldTrim)" stroke-width="4"/>
+
+  <!-- Balcony Glass Railing -->
+  <rect x="460" y="340" width="740" height="190" fill="#FFFFFF" opacity="0.22"/>
+  <line x1="460" y1="340" x2="1200" y2="340" stroke="#252525" stroke-width="10"/>
+  <line x1="460" y1="346" x2="1200" y2="346" stroke="url(#goldTrim)" stroke-width="2"/>
+  <rect x="460" y="340" width="12" height="200" fill="#252525"/>
+  <rect x="705" y="340" width="10" height="200" fill="#252525"/>
+  <rect x="955" y="340" width="10" height="200" fill="#252525"/>
+
+  <!-- Balcony Floor: Lush Artificial Grass Turf -->
+  <polygon points="0,540 1200,520 1200,900 0,900" fill="url(#turf)"/>
+  <polygon points="0,540 1200,520 1200,900 0,900" fill="url(#turfTex)"/>
+  <!-- Subtle horizontal mowing stripes for realistic turf luxury -->
+  <polygon points="0,615 1200,600 1200,665 0,680" fill="#FFFFFF" opacity="0.06"/>
+  <polygon points="0,745 1200,730 1200,805 0,820" fill="#FFFFFF" opacity="0.05"/>
+  <!-- Champagne stone border edge -->
+  <polygon points="0,540 1200,520 1200,542 0,564" fill="#DDD2BE"/>
+
+  <!-- Minimalist Ivory Lounge Chair & Travertine Side Table -->
+  <ellipse cx="640" cy="698" rx="145" ry="26" fill="#182714" opacity="0.38"/>
+  <!-- Chair legs -->
+  <line x1="560" y1="628" x2="545" y2="700" stroke="#252525" stroke-width="8" stroke-linecap="round"/>
+  <line x1="720" y1="628" x2="735" y2="700" stroke="#252525" stroke-width="8" stroke-linecap="round"/>
+  <!-- Chair base & cushions -->
+  <rect x="520" y="575" width="240" height="62" rx="18" fill="#B5935A"/>
+  <rect x="530" y="488" width="220" height="106" rx="22" fill="#F8F5EF"/>
+  <rect x="528" y="556" width="224" height="44" rx="14" fill="#EFE9DC"/>
+  <rect x="556" y="512" width="76" height="58" rx="12" fill="#C6A15B" opacity="0.88"/>
+
+  <!-- Round side table -->
+  <ellipse cx="890" cy="686" rx="76" ry="18" fill="#182714" opacity="0.34"/>
+  <rect x="880" y="592" width="20" height="90" fill="#252525"/>
+  <ellipse cx="890" cy="590" rx="84" ry="22" fill="#F2ECE0"/>
+  <ellipse cx="890" cy="590" rx="84" ry="22" fill="none" stroke="url(#goldTrim)" stroke-width="3"/>
+  <!-- Ceramic vase -->
+  <ellipse cx="890" cy="566" rx="18" ry="22" fill="#C6A15B"/>
+  <path d="M890 546 C875 510, 868 492, 858 478 M890 546 C894 508, 902 486, 916 468 M890 546 C885 505, 892 490, 894 460" stroke="#35562B" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Soft foreground planter -->
+  <ellipse cx="1075" cy="765" rx="78" ry="20" fill="#182714" opacity="0.4"/>
+  <path d="M1010 620 L1140 620 L1120 760 L1030 760 Z" fill="#F5EFE4"/>
+  <ellipse cx="1075" cy="620" rx="65" ry="14" fill="#3A2D21"/>
+  <path d="M1075 620 C1045 555, 1020 510, 1005 468 M1075 620 C1070 545, 1075 495, 1082 440 M1075 620 C1105 560, 1135 515, 1152 478" stroke="#385A2D" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <ellipse cx="1010" cy="462" rx="34" ry="14" transform="rotate(-35 1010 462)" fill="#4D7440"/>
+  <ellipse cx="1082" cy="434" rx="40" ry="15" transform="rotate(-10 1082 434)" fill="#3F6333"/>
+  <ellipse cx="1148" cy="472" rx="34" ry="14" transform="rotate(30 1148 472)" fill="#567E47"/>
+
+  <!-- Subtle architectural warmth overlay -->
+  <rect width="1200" height="900" fill="url(#sunGlow)" opacity="0.22"/>
+</svg>

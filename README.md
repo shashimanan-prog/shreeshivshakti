@@ -55,7 +55,19 @@ npm run build
 npm run preview
 ```
 
-### 6. Web Hosting Deployment
+### 6. Ready-to-Upload Static HTML Structure (`docs/`)
+A complete, pre-built static **HTML / CSS / JS / Images** version of the website lives in [`docs/`](docs/):
+- Rebuild it anytime with:
+  ```bash
+  npm run build:html
+  ```
+- Uses relative asset paths (`./assets/...`, `./logo.png`) and hash routing (`#/products`, `#/gallery`, `#/contact`), so you can:
+  - **GitHub Pages (no build needed):** Repo **Settings → Pages → Source: Deploy from a branch → `main` / `/docs`**.
+  - **Hostinger / cPanel / GoDaddy / Apache:** Upload the **contents of `docs/`** directly into `public_html/`.
+  - **Netlify / Vercel / Cloudflare Pages:** Connect the repo with `npm run build` → `dist` (or deploy `docs/` directly).
+- The full editable React + Vite source (`src/`) and Express backend (`server/`) remain intact.
+
+### 7. Web Hosting Deployment
 This project is pre-configured for all major hosting platforms (with SPA deep-link fallback so refreshing `/products`, `/gallery`, `/contact`, etc. never returns a 404):
 
 - **GitHub Pages (automatic):** Push to `main` — [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds with `VITE_BASE_PATH=/shreeshivshakti/` and deploys automatically. In GitHub repo **Settings → Pages → Source**, choose **GitHub Actions**. (`public/404.html` + `index.html` preserve deep links.)
